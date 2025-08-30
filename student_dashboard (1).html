@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Dashboard Estudiantil</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .dashboard-container {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .header h1 {
+            color: white;
+            font-size: 2.5em;
+            text-align: center;
+            font-weight: 300;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: rgba(255, 255, 255, 0.8);
+            text-align: center;
+            font-size: 1.1em;
+            font-weight: 300;
+        }
+
+        .tabs-container {
+            display: flex;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            overflow-x: auto;
+        }
+
+        .tab {
+            padding: 15px 25px;
+            background: transparent;
+            color: rgba(255, 255, 255, 0.7);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95em;
+            font-weight: 500;
+            white-space: nowrap;
+            border-bottom: 3px solid transparent;
+            position: relative;
+        }
+
+        .tab:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .tab.active {
+            color: white;
+            border-bottom-color: #4ecdc4;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #4ecdc4, transparent);
+            border-radius: 2px;
+        }
+
+        .content-container {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tab-content {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            transform: translateY(20px);
+        }
+
+        .tab-content.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .tab-content iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 0;
+            background: white;
+        }
+
+        .loading-spinner {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #4ecdc4;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .header p {
+                font-size: 1em;
+            }
+
+            .tab {
+                padding: 12px 16px;
+                font-size: 0.9em;
+            }
+
+            .tabs-container {
+                padding: 0 10px;
+            }
+        }
+
+        /* Scrollbar personalizada para las pestañas */
+        .tabs-container::-webkit-scrollbar {
+            height: 3px;
+        }
+
+        .tabs-container::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .tabs-container::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 3px;
+        }
+
+        .tabs-container::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Animación de entrada suave */
+        .dashboard-container {
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="header">
+            <h1>Mi Dashboard Estudiantil</h1>
+            <p>Todo lo que necesitas para tu éxito académico en un solo lugar</p>
+        </div>
+        
+        <div class="tabs-container">
+            <button class="tab active" onclick="switchTab(0)">📅 Horario de Clases</button>
+            <button class="tab" onclick="switchTab(1)">📊 Planner Productividad</button>
+            <button class="tab" onclick="switchTab(2)">🎓 Malla Curricular</button>
+            <button class="tab" onclick="switchTab(3)">⚙️ Mi Sistema Personal</button>
+        </div>
+        
+        <div class="content-container">
+            <div class="tab-content active">
+                <div class="loading-spinner"></div>
+                <iframe src="Horario_clases (4).html" onload="hideSpinner(this)"></iframe>
+            </div>
+            
+            <div class="tab-content">
+                <div class="loading-spinner"></div>
+                <iframe src="productivity_planner (2).html" onload="hideSpinner(this)"></iframe>
+            </div>
+            
+            <div class="tab-content">
+                <div class="loading-spinner"></div>
+                <iframe src="Malla-Curricular-KI.html" onload="hideSpinner(this)"></iframe>
+            </div>
+            
+            <div class="tab-content">
+                <div class="loading-spinner"></div>
+                <iframe src="plantilla_sistemas.html" onload="hideSpinner(this)"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentTab = 0;
+
+        function switchTab(tabIndex) {
+            // Ocultar pestaña actual
+            const currentContent = document.querySelectorAll('.tab-content')[currentTab];
+            const currentTabBtn = document.querySelectorAll('.tab')[currentTab];
+            
+            currentContent.classList.remove('active');
+            currentTabBtn.classList.remove('active');
+            
+            // Mostrar nueva pestaña
+            const newContent = document.querySelectorAll('.tab-content')[tabIndex];
+            const newTabBtn = document.querySelectorAll('.tab')[tabIndex];
+            
+            newContent.classList.add('active');
+            newTabBtn.classList.add('active');
+            
+            currentTab = tabIndex;
+        }
+
+        function hideSpinner(iframe) {
+            const spinner = iframe.previousElementSibling;
+            if (spinner && spinner.classList.contains('loading-spinner')) {
+                spinner.style.display = 'none';
+            }
+        }
+
+        // Atajos de teclado para cambiar pestañas
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey || e.metaKey) {
+                switch(e.key) {
+                    case '1':
+                        e.preventDefault();
+                        switchTab(0);
+                        break;
+                    case '2':
+                        e.preventDefault();
+                        switchTab(1);
+                        break;
+                    case '3':
+                        e.preventDefault();
+                        switchTab(2);
+                        break;
+                    case '4':
+                        e.preventDefault();
+                        switchTab(3);
+                        break;
+                }
+            }
+        });
+
+        // Precargar iframes al pasar el mouse sobre las pestañas
+        document.querySelectorAll('.tab').forEach((tab, index) => {
+            tab.addEventListener('mouseenter', function() {
+                const iframe = document.querySelectorAll('iframe')[index];
+                if (!iframe.src) {
+                    // Cargar iframe si no está cargado
+                }
+            });
+        });
+
+        // Mensaje de bienvenida
+        console.log('🎓 Dashboard Estudiantil cargado correctamente!');
+        console.log('💡 Usa Ctrl+1, Ctrl+2, Ctrl+3, Ctrl+4 para cambiar entre pestañas');
+    </script>
+</body>
+</html>
